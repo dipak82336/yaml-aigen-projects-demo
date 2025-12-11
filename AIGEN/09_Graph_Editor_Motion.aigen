@@ -1,0 +1,627 @@
+template:
+  name: "09_Graph_Editor_Motion_V5_Final"
+  version: "6.0"
+  author: "ArthaMetrics"
+  description: "Advanced Motion Masterclass V5: Full Canvas & Polished Physics."
+
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 8.0
+  C_Blue: [0.2, 0.6, 1.0]
+  C_Pink: [1.0, 0.2, 0.6]
+  C_Yellow: [1.0, 0.8, 0.0]
+  C_Mint: [0.0, 0.9, 0.6]
+  C_Dark: [0.08, 0.08, 0.12]
+  C_White: [1, 1, 1]
+
+compositions:
+  # -----------------------------------------------------------------------
+  # COMP 1: THE GREAT RACE (Easing Comparison)
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Great_Race"
+    width: "${CompWidth}"
+    height: 1080
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+      - name: "BG"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0.15, 0.15, 0.2] } }
+
+      # Track Lines
+      - name: "Tracks"
+        type: "Shape"
+        properties:
+           Contents:
+             - type: "Group"
+               name: "L1"
+               properties: 
+                 Contents: [{type: "Rect", properties: {Size: {value: [1800, 2]}}}]
+                 Transform: {Position: {value: [960, 300]}}
+             - type: "Group"
+               name: "L2"
+               properties:
+                 Contents: [{type: "Rect", properties: {Size: {value: [1800, 2]}}}]
+                 Transform: {Position: {value: [960, 500]}}
+             - type: "Group"
+               name: "L3"
+               properties:
+                 Contents: [{type: "Rect", properties: {Size: {value: [1800, 2]}}}]
+                 Transform: {Position: {value: [960, 700]}}
+             - type: "Group"
+               name: "L4"
+               properties:
+                 Contents: [{type: "Rect", properties: {Size: {value: [1800, 2]}}}]
+                 Transform: {Position: {value: [960, 900]}}
+           Transform: { Opacity: { value: 20 } }
+
+      # 1. LINEAR
+      - name: "Label_Linear"
+        type: "Text"
+        sourceText: "Linear"
+        properties: { Transform.Position: { value: [100, 250] }, "Source Text": { value: { fontSize: 40, fillColor: "${C_Blue}" } } }
+      - name: "Racer_Linear"
+        type: "Shape"
+        properties:
+          Contents: [{type: "Ellipse", properties: {Size: {value: [60, 60]}}}, {type: "Fill", properties: {Color: {value: "${C_Blue}"}}}]
+          Transform.Position:
+             animated: true
+             keyframes: [{time: 1.0, value: [100, 300]}, {time: 4.0, value: [1800, 300]}]
+
+      # 2. EASE
+      - name: "Label_Ease"
+        type: "Text"
+        sourceText: "Ease (33%)"
+        properties: { Transform.Position: { value: [100, 450] }, "Source Text": { value: { fontSize: 40, fillColor: "${C_Pink}" } } }
+      - name: "Racer_Ease"
+        type: "Shape"
+        properties:
+          Contents: [{type: "Ellipse", properties: {Size: {value: [60, 60]}}}, {type: "Fill", properties: {Color: {value: "${C_Pink}"}}}]
+          Transform.Position:
+             animated: true
+             keyframes:
+               - { time: 1.0, value: [100, 500], outEase: { speed: 0, influence: 33 } }
+               - { time: 4.0, value: [1800, 500], inEase: { speed: 0, influence: 33 } }
+
+      # 3. SMOOTH
+      - name: "Label_Smooth"
+        type: "Text"
+        sourceText: "Smooth (85%)"
+        properties: { Transform.Position: { value: [100, 650] }, "Source Text": { value: { fontSize: 40, fillColor: "${C_Yellow}" } } }
+      - name: "Racer_Smooth"
+        type: "Shape"
+        properties:
+          Contents: [{type: "Ellipse", properties: {Size: {value: [60, 60]}}}, {type: "Fill", properties: {Color: {value: "${C_Yellow}"}}}]
+          Transform.Position:
+             animated: true
+             keyframes:
+               - { time: 1.0, value: [100, 700], outEase: { speed: 0, influence: 85 } }
+               - { time: 4.0, value: [1800, 700], inEase: { speed: 0, influence: 85 } }
+
+      # 4. SNAP
+      - name: "Label_Snap"
+        type: "Text"
+        sourceText: "Explosive"
+        properties: { Transform.Position: { value: [100, 850] }, "Source Text": { value: { fontSize: 40, fillColor: "${C_Mint}" } } }
+      - name: "Racer_Snap"
+        type: "Shape"
+        properties:
+          Contents: [{type: "Ellipse", properties: {Size: {value: [60, 60]}}}, {type: "Fill", properties: {Color: {value: "${C_Mint}"}}}]
+          Transform.Position:
+             animated: true
+             keyframes:
+               - { time: 1.0, value: [100, 900], outEase: { speed: 4000, influence: 10 } }
+               - { time: 4.0, value: [1800, 900], inEase: { speed: 0, influence: 90 } }
+
+  # -----------------------------------------------------------------------
+  # COMP 2: REALISTIC PHYSICS LAB (V6)
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Elastic_Physics"
+    width: "${CompWidth}"
+    height: 1080
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+      - name: "BG"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0.1, 0.1, 0.12] } }
+
+      # Floor with Shake Reaction
+      - name: "Floor_Group"
+        type: "Shape"
+        properties:
+          Contents: 
+             - { type: "Rect", properties: { Size: { value: [1920, 400] } } }
+             - { type: "Fill", properties: { Color: { value: [0.2, 0.2, 0.25] } } }
+          Transform:
+             Position: 
+                animated: true
+                keyframes:
+                   - { time: 0, value: [960, 1000] }
+                   # Shake Trigger at 1.0 (Heavy Impact)
+                   - { time: 1.00, value: [960, 1000] }
+                   - { time: 1.02, value: [960, 1020] } # Down
+                   - { time: 1.06, value: [960, 990] }  # Up
+                   - { time: 1.10, value: [960, 1000] } # Settle
+
+      # 1. HEAVY METAL BALL (x=300)
+      - name: "Ball_Heavy"
+        type: "Shape"
+        properties:
+          Contents: 
+             - { type: "Ellipse", properties: { Size: { value: [180, 180] } } }
+             - { type: "Fill", properties: { Color: { value: [0.4, 0.4, 0.45] } } } 
+             - { type: "Ellipse", properties: { Size: { value: [40, 40] }, Position: {value: [-40, -40]} } }
+             - { type: "Fill", properties: { Color: { value: [1, 1, 1] }, Opacity: {value: 30} } }
+          Transform:
+             Position:
+                animated: true
+                keyframes:
+                   - { time: 0, value: [300, -200], outEase: { speed: 0, influence: 60 } }
+                   - { time: 1.0, value: [300, 710], inEase: { speed: 0, influence: 0 } } 
+
+      # 2. RUBBER BALL (Pink, x=740)
+      - name: "Ball_Rubber"
+        type: "Shape"
+        properties:
+          Contents: 
+             - { type: "Ellipse", properties: { Size: { value: [150, 150] } } }
+             - { type: "Fill", properties: { Color: { value: "${C_Pink}" } } }
+             - { type: "Stroke", properties: { Color: { value: [1,1,1] }, "Stroke Width": {value: 5}, Opacity: {value: 50} } }
+          Transform:
+             Position:
+                animated: true
+                keyframes:
+                   - { time: 0.5, value: [740, -200], outEase: { speed: 0, influence: 0 } }
+                   - { time: 1.2, value: [740, 725], inEase: { speed: 0, influence: 0 }, outEase: { speed: 0, influence: 0 } }
+                   - { time: 1.7, value: [740, 300], inEase: { speed: 0, influence: 80 }, outEase: { speed: 0, influence: 80 } }
+                   - { time: 2.2, value: [740, 725] }
+                   - { time: 2.5, value: [740, 550] }
+                   - { time: 2.8, value: [740, 725] }
+             Scale:
+                animated: true
+                keyframes:
+                   - { time: 1.1, value: [90, 120] }
+                   - { time: 1.2, value: [130, 70] }
+                   - { time: 1.3, value: [85, 115] }
+                   - { time: 1.7, value: [100, 100] }
+                   - { time: 2.15, value: [95, 105] }
+                   - { time: 2.2, value: [115, 85] }
+                   - { time: 2.5, value: [100, 100] }
+
+      # 3. SUPER BOUNCY BALL (Yellow, x=1180)
+      - name: "Ball_Bouncy"
+        type: "Shape"
+        properties:
+          Contents: 
+             - { type: "Ellipse", properties: { Size: { value: [120, 120] } } }
+             - { type: "Fill", properties: { Color: { value: "${C_Yellow}" } } }
+          Transform:
+             Position: 
+                animated: true 
+                keyframes: 
+                   - { time: 0, value: [1180, -100] }
+                   - { time: 0.7, value: [1180, 740], inEase: {speed: 0, influence: 60} }
+                   - { time: 1.4, value: [1180, 100] }
+                   - { time: 2.1, value: [1180, 740] }
+                   - { time: 2.8, value: [1180, 300] }
+                   - { time: 3.5, value: [1180, 740] }
+             Scale:
+                animated: true
+                keyframes:
+                  - { time: 0.6, value: [100,100] }
+                  - { time: 0.7, value: [140, 60] } # Extreme squash
+                  - { time: 0.8, value: [80, 120] }  # Extreme stretch
+                  - { time: 1.0, value: [100, 100] }
+
+      # 4. BALLOON (Green, x=1620)
+      - name: "Balloon_Float"
+        type: "Shape"
+        properties:
+          Contents: 
+             - { type: "Ellipse", properties: { Size: { value: [140, 170] } } } 
+             - { type: "Fill", properties: { Color: { value: "${C_Mint}" }, Opacity: {value: 80} } }
+             - { type: "Rect", properties: { Size: { value: [4, 100] }, Position: {value:[0, 130]} } }
+             - { type: "Fill", properties: { Color: { value: [1,1,1] }, Opacity: {value: 50} } }
+          Transform:
+             Position:
+                animated: true
+                keyframes:
+                   - { time: 0.0, value: [1620, 1200] } 
+                   - { time: 4.0, value: [1620, 200], inEase: { speed: 0, influence: 20 }, outEase: { speed: 0, influence: 20 } }
+             Rotation:
+                animated: true
+                keyframes:
+                   - { time: 0, value: -10 }
+                   - { time: 2, value: 10 }
+                   - { time: 4, value: -10 }
+
+      # LABELS (Animated Fade In)
+      - name: "Label_Heavy"
+        type: "Text"
+        sourceText: "HEAVY\n(Metal)"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [300, 900] }, Opacity: { animated: true, keyframes: [{time:1, value:0}, {time:1.5, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: [1,1,1] } }
+
+      - name: "Label_Rubber"
+        type: "Text"
+        sourceText: "RUBBER\n(Decay)"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [740, 900] }, Opacity: { animated: true, keyframes: [{time:1.2, value:0}, {time:1.7, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Pink}" } }
+
+      - name: "Label_Bouncy"
+        type: "Text"
+        sourceText: "ELASTIC\n(Super)"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [1180, 900] }, Opacity: { animated: true, keyframes: [{time:0.7, value:0}, {time:1.2, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Yellow}" } }
+
+      - name: "Label_Float"
+        type: "Text"
+        sourceText: "FLOAT\n(Anti-Grav)"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [1620, 900] }, Opacity: { animated: true, keyframes: [{time:2, value:0}, {time:3, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Mint}" } }
+
+
+
+  # -----------------------------------------------------------------------
+  # COMP 3: LIQUID MORPH (3 Columns)
+  # -----------------------------------------------------------------------
+  - name: "Comp_03_Liquid_Morph"
+    width: "${CompWidth}"
+    height: 1080
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+      - name: "BG"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0.05, 0.05, 0.1] } }
+
+      # --- LEFT (Mint) ---
+      - name: "Morph_Left"
+        type: "Shape"
+        properties:
+           Transform: { Position: { value: [480, 540] } }
+           Contents:
+              - type: "Path"
+                properties:
+                  "ADBE Vector Shape": 
+                      animated: true
+                      keyframes:
+                        - time: 0.5
+                          value: { vertices: [[0,-100], [100,0], [0,100], [-100,0]], closed: true }
+                          outEase: { speed: 0, influence: 80 }
+                        - time: 2.5
+                          value: { vertices: [[-80,-80], [80,-80], [80,80], [-80,80]], closed: true }
+                          inEase: { speed: 0, influence: 80 }
+              - { type: "Fill", properties: { Color: { value: "${C_Mint}" } } }
+           effects:
+              - type: "Gaussian Blur"
+                properties: { Blurriness: { value: 30 } }
+              - type: "Simple Choker"
+                properties: { "Choke Matte": { value: 15 } }
+
+      # --- CENTER (Blue - Main) ---
+      - name: "Morph_Center"
+        type: "Shape"
+        properties:
+           Transform: { Position: { value: [960, 540] } }
+           Contents:
+              - type: "Path" 
+                name: "MainPath"
+                properties:
+                  "ADBE Vector Shape": 
+                      animated: true
+                      keyframes:
+                        - time: 1.0
+                          value: { vertices: [[0,-150], [150,0], [0,150], [-150,0]], inTangents: [[-80,0], [0,-80], [80,0], [0,80]], outTangents: [[80,0], [0,80], [-80,0], [0,-80]], closed: true }
+                          outEase: { speed: 0, influence: 90 }
+                        - time: 3.0
+                          value: { vertices: [[-100,-150], [100,-150], [20,0], [100,150], [-100,150], [-20,0]], inTangents: [[0,0],[0,0],[20,20],[0,0],[0,0],[-20,-20]], outTangents: [[0,0],[0,0],[-20,20],[0,0],[0,0],[20,-20]], closed: true }
+                          inEase: { speed: 0, influence: 90 }
+              - { type: "Fill", properties: { Color: { value: "${C_Blue}" } } }
+              - type: "Group"
+                properties:
+                   Contents: [{type: "Ellipse", properties: {Size: {value: [80,80]}}}, {type: "Fill", properties: {Color: {value: "${C_Blue}"}}}]
+                   Transform.Position: { animated: true, keyframes: [{time:1, value:[200,0]}, {time:3, value:[-200,0]}] }
+           effects:
+              - type: "Gaussian Blur"
+                properties: { Blurriness: { value: 40 } }
+              - type: "Simple Choker"
+                properties: { "Choke Matte": { value: 20 } }
+
+      # --- RIGHT (Pink) ---
+      - name: "Morph_Right"
+        type: "Shape"
+        properties:
+           Transform: { Position: { value: [1440, 540] } }
+           Contents:
+              - type: "Path"
+                properties:
+                  "ADBE Vector Shape": 
+                      animated: true
+                      keyframes:
+                        - time: 1.5
+                          value: { vertices: [[0,-100], [100,0], [0,100], [-100,0]], closed: true }
+                          outEase: { speed: 0, influence: 80 }
+                        - time: 3.5
+                          value: { vertices: [[0,-100], [50,80], [-50,80]], closed: true } # Triangle
+                          inEase: { speed: 0, influence: 80 }
+              - { type: "Fill", properties: { Color: { value: "${C_Pink}" } } }
+           effects:
+              - type: "Gaussian Blur"
+                properties: { Blurriness: { value: 30 } }
+              - type: "Simple Choker"
+                properties: { "Choke Matte": { value: 15 } }
+
+      # LABELS
+      - name: "Label_Morph_1"
+        type: "Text"
+        sourceText: "BASIC\nMORPH"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [480, 800] }, Opacity: { animated: true, keyframes: [{time:0.5, value:0}, {time:1.5, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Mint}" } }
+
+      - name: "Label_Morph_2"
+        type: "Text"
+        sourceText: "FLUID\nDYNAMICS"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [960, 800] }, Opacity: { animated: true, keyframes: [{time:1.0, value:0}, {time:2.0, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Blue}" } }
+
+      - name: "Label_Morph_3"
+        type: "Text"
+        sourceText: "SHAPE\nSHIFT"
+        centerAnchorPoint: true
+        properties: 
+           Transform: { Position: { value: [1440, 800] }, Opacity: { animated: true, keyframes: [{time:1.5, value:0}, {time:2.5, value:100}] } }
+           "Source Text": { value: { fontSize: 40, justification: "Center", fillColor: "${C_Pink}" } }
+
+  # -----------------------------------------------------------------------
+  # COMP 4: KINETIC TYPOGRAPHY (Fixed Logic)
+  # -----------------------------------------------------------------------
+  - name: "Comp_04_Kinetic_Type"
+    width: "${CompWidth}"
+    height: 1080
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+       - name: "BG"
+         type: "Solid"
+         properties: { sourceParameters: { color: "${C_Mint}" } }
+
+       - name: "Text_Main"
+         type: "Text"
+         sourceText: "GRAPH\nEDITOR"
+         centerAnchorPoint: true
+         properties:
+            Transform: { Position: { value: [960, 540] } }
+            "Source Text": { value: { fontSize: 200, font: "Impact", justification: "Center", fillColor: [1,1,1] } }
+         
+         textAnimators:
+             - name: "Scale_Pop_Animator"
+               selectors: 
+                 - name: "Range Selector 1"
+                   properties: 
+                      Start: { value: 0 } 
+                      End: { value: 100 } 
+                      Offset: 
+                        animated: true 
+                        keyframes: 
+                           - { time: 0.5, value: -100 } 
+                           - { time: 2.5, value: 100, outEase: { speed: 0, influence: 80 } }
+                      
+                      Advanced:
+                         Shape: { value: 4 } # Ramp Up
+               
+               animatorProperties:
+                 - { property: "Scale", value_data: { value: [0, 0] } } 
+
+  # -----------------------------------------------------------------------
+  # COMP 5: UI INTERACTION (Cards with Internal Content)
+  # -----------------------------------------------------------------------
+  - name: "Comp_05_UI_Cards"
+    width: "${CompWidth}"
+    height: 1080
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+       - name: "BG"
+         type: "Solid"
+         properties: { sourceParameters: { color: "${C_Dark}" } }
+
+       # Card 1
+       - name: "Card_1_Group"
+         type: "Shape"
+         properties:
+            Contents: 
+              - type: "Group"
+                properties: 
+                  Contents: 
+                    - { type: "Rect", properties: { Size: { value: [400, 600] }, Roundness: { value: 30 } } }
+                    - { type: "Fill", properties: { Color: { value: "${C_White}" } } }
+              - type: "Group"
+                properties: 
+                   Transform: { Position: { value: [0, -200] } }
+                   Contents: 
+                     - { type: "Rect", properties: { Size: { value: [300, 40] } } }
+                     - { type: "Fill", properties: { Color: { value: [0.8, 0.8, 0.8] } } }
+              - type: "Group"
+                properties: 
+                   Transform: { Position: { value: [0, -100] } }
+                   Contents: 
+                     - { type: "Rect", properties: { Size: { value: [300, 20] } } }
+                     - { type: "Fill", properties: { Color: { value: [0.9, 0.9, 0.9] } } }
+            
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.5, value: [500, 1500], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.5, value: [500, 540], inEase: { speed: 0, influence: 60 } }
+
+       # Card 2
+       - name: "Card_2_Group"
+         type: "Shape"
+         properties:
+            Contents: 
+              - type: "Group"
+                properties: 
+                  Contents: 
+                    - { type: "Rect", properties: { Size: { value: [400, 600] }, Roundness: { value: 30 } } }
+                    - { type: "Fill", properties: { Color: { value: "${C_Yellow}" } } }
+              - type: "Group"
+                properties: 
+                   Transform: { Position: { value: [0, -200] } }
+                   Contents: 
+                     - { type: "Rect", properties: { Size: { value: [300, 40] } } }
+                     - { type: "Fill", properties: { Color: { value: [1, 0.9, 0.5] } } }
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.7, value: [960, 1500], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.7, value: [960, 540], inEase: { speed: 0, influence: 60 } }
+
+       # Card 3
+       - name: "Card_3_Group"
+         type: "Shape"
+         properties:
+            Contents: 
+              - type: "Group"
+                properties: 
+                  Contents: 
+                    - { type: "Rect", properties: { Size: { value: [400, 600] }, Roundness: { value: 30 } } }
+                    - { type: "Fill", properties: { Color: { value: "${C_Blue}" } } }
+              - type: "Group"
+                properties: 
+                   Transform: { Position: { value: [0, -200] } }
+                   Contents: 
+                     - { type: "Rect", properties: { Size: { value: [300, 40] } } }
+                     - { type: "Fill", properties: { Color: { value: [0.5, 0.7, 1] } } }
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.9, value: [1420, 1500], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.9, value: [1420, 540], inEase: { speed: 0, influence: 60 } }
+
+       # LABELS (Tracking Cards)
+       # Offset Y by -350 from Card Position (1500->1150, 540->190)
+       - name: "Label_Card_1"
+         type: "Text"
+         sourceText: "PROFILE"
+         centerAnchorPoint: true
+         properties:
+            "Source Text": { value: { fontSize: 50, font: "Impact", justification: "Center", fillColor: [1,1,1] } }
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.5, value: [500, 1150], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.5, value: [500, 190], inEase: { speed: 0, influence: 60 } }
+
+       - name: "Label_Card_2"
+         type: "Text"
+         sourceText: "SETTINGS"
+         centerAnchorPoint: true
+         properties:
+            "Source Text": { value: { fontSize: 50, font: "Impact", justification: "Center", fillColor: [1,1,1] } }
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.7, value: [960, 1150], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.7, value: [960, 190], inEase: { speed: 0, influence: 60 } }
+
+       - name: "Label_Card_3"
+         type: "Text"
+         sourceText: "DATA"
+         centerAnchorPoint: true
+         properties:
+            "Source Text": { value: { fontSize: 50, font: "Impact", justification: "Center", fillColor: [1,1,1] } }
+            Transform.Position:
+               animated: true
+               keyframes:
+                  - { time: 0.9, value: [1420, 1150], outEase: { speed: 0, influence: 80 } }
+                  - { time: 1.9, value: [1420, 190], inEase: { speed: 0, influence: 60 } }
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION (1920x1080)
+  # -----------------------------------------------------------------------
+  - name: "09_Graph_Editor_V5_Main"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 60
+    duration: "${Duration}"
+    layers:
+       - name: "BG_Main"
+         type: "Solid"
+         properties: { sourceParameters: { color: [0.05, 0.05, 0.05] } }
+
+       - name: "Title"
+         type: "Text"
+         sourceText: "MOTION GRAPH SHOWCASE (V5)"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 60] }, "Source Text": { value: { fontSize: 60, font: "Impact", fillColor: [1,1,1] } } }
+
+       # GRID LAYOUT (3 Cols, 2 Rows roughly)
+       
+       # Row 1
+       - name: "C1_Race"
+         type: "Pre-comp"
+         source: "Comp_01_Great_Race"
+         properties: { Transform: { Position: { value: [320, 300] }, Scale: { value: [30, 30] } } } 
+
+       - name: "C2_Elastic"
+         type: "Pre-comp"
+         source: "Comp_02_Elastic_Physics"
+         properties: { Transform: { Position: { value: [960, 300] }, Scale: { value: [30, 30] } } }
+
+       - name: "C3_Liquid"
+         type: "Pre-comp"
+         source: "Comp_03_Liquid_Morph"
+         properties: { Transform: { Position: { value: [1600, 300] }, Scale: { value: [30, 30] } } }
+
+       # Row 2
+       - name: "C4_Type"
+         type: "Pre-comp"
+         source: "Comp_04_Kinetic_Type"
+         properties: { Transform: { Position: { value: [640, 750] }, Scale: { value: [30, 30] } } }
+
+       - name: "C5_UI"
+         type: "Pre-comp"
+         source: "Comp_05_UI_Cards"
+         properties: { Transform: { Position: { value: [1280, 750] }, Scale: { value: [30, 30] } } }
+
+       # Labels
+       - name: "Lb_1"
+         type: "Text"
+         sourceText: "1. Easing Race"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [320, 500] }, "Source Text": { value: { fontSize: 30 } } }
+       - name: "Lb_2"
+         type: "Text"
+         sourceText: "2. Elastic Physics"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 500] }, "Source Text": { value: { fontSize: 30 } } }
+       - name: "Lb_3"
+         type: "Text"
+         sourceText: "3. Liquid Morph"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [1600, 500] }, "Source Text": { value: { fontSize: 30 } } }
+       - name: "Lb_4"
+         type: "Text"
+         sourceText: "4. Kinetic Type"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [640, 950] }, "Source Text": { value: { fontSize: 30 } } }
+       - name: "Lb_5"
+         type: "Text"
+         sourceText: "5. UI Cards"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [1280, 950] }, "Source Text": { value: { fontSize: 30 } } }

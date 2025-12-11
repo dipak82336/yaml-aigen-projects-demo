@@ -1,0 +1,778 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_01_Blending",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Blend",
+          "type": "Text",
+          "sourceText": "01. BLENDING MODES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Back_Gradient_Shape",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1920,
+                      500
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "GradientFill",
+                "properties": {
+                  "Type": {
+                    "value": 1
+                  },
+                  "Start Point": {
+                    "value": [
+                      -960,
+                      0
+                    ]
+                  },
+                  "End Point": {
+                    "value": [
+                      960,
+                      0
+                    ]
+                  },
+                  "Colors": {
+                    "value": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0.5,
+                      0.5,
+                      0.5,
+                      0.5,
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "Band_White",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                1,
+                1
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1600,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Band_Grey",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Band_Black",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  320,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Blend_Add",
+          "type": "Solid",
+          "attributes": {
+            "blendingMode": 5216
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0,
+                0
+              ]
+            },
+            "Transform.Scale": {
+              "value": [
+                30,
+                30
+              ]
+            },
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    100,
+                    400,
+                    0
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    1820,
+                    400,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Add",
+          "type": "Text",
+          "sourceText": "ADD (Brightens)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                0,
+                -100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          },
+          "parent": "Blend_Add"
+        },
+        {
+          "name": "Blend_Multiply",
+          "type": "Solid",
+          "attributes": {
+            "blendingMode": 5214
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                0
+              ]
+            },
+            "Transform.Scale": {
+              "value": [
+                30,
+                30
+              ]
+            },
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    1820,
+                    540,
+                    0
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    100,
+                    540,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Mult",
+          "type": "Text",
+          "sourceText": "MULTIPLY (Darkens)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                0,
+                -100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          },
+          "parent": "Blend_Multiply"
+        },
+        {
+          "name": "Blend_Overlay",
+          "type": "Solid",
+          "attributes": {
+            "blendingMode": 5224
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                0.5,
+                1
+              ]
+            },
+            "Transform.Scale": {
+              "value": [
+                30,
+                30
+              ]
+            },
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    100,
+                    680,
+                    0
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    1820,
+                    680,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Ovr",
+          "type": "Text",
+          "sourceText": "OVERLAY (Contrast)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                0,
+                -100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          },
+          "parent": "Blend_Overlay"
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_Parenting",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Parent",
+          "type": "Text",
+          "sourceText": "02. PARENTING (HIERARCHY)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Parent_Layer",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      300,
+                      100
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    300,
+                    540,
+                    0
+                  ]
+                },
+                {
+                  "time": 5.0,
+                  "value": [
+                    1620,
+                    540,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Transform.Rotation": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 5.0,
+                  "value": 360
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Parent",
+          "type": "Text",
+          "sourceText": "PARENT",
+          "parent": "Parent_Layer",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40,
+                "fillColor": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Child_Layer",
+          "type": "Shape",
+          "parent": "Parent_Layer",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      100,
+                      100
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                0,
+                200,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Child",
+          "type": "Text",
+          "sourceText": "CHILD",
+          "parent": "Child_Layer",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                0,
+                80,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 30
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_03_TrackMatte",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Matte",
+          "type": "Text",
+          "sourceText": "03. TRACK MATTE (MASKING)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Matte_Star",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Star",
+                "properties": {
+                  "ADBE Vector Star Points": {
+                    "value": 5
+                  },
+                  "ADBE Vector Star Outer Radius": {
+                    "value": 300
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Star"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Transform.Rotation": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time:0": null,
+                  "value:0": null
+                },
+                {
+                  "time:5": null,
+                  "value:360": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Image_Layer",
+          "type": "Solid",
+          "attributes": {
+            "trackMatte": {
+              "layer": "Matte_Star",
+              "mode": "Alpha"
+            }
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Note",
+          "type": "Text",
+          "sourceText": "The Cyan Solid is only visible\ninside the Rotating Star shape.",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                900,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_05_Relationships",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "PROJECT 5: LAYER RELATIONSHIPS",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 90,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Blending",
+          "type": "Pre-comp",
+          "source": "Comp_01_Blending",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Parenting",
+          "type": "Pre-comp",
+          "source": "Comp_02_Parenting",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Matte",
+          "type": "Pre-comp",
+          "source": "Comp_03_TrackMatte",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

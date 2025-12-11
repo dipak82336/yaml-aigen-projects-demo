@@ -1,0 +1,208 @@
+template:
+  name: "01_Tools_Shapes_Showcase"
+  version: "5.0"
+  author: "ArthaMetrics"
+  description: "A professional showcase of fundamental AIGEN shapes (Rectangle, Ellipse, Star, Polygon) with educational comments for AI training."
+
+# -------------------------------------------------------------------------
+# GLOBAL VARIABLES
+# Define standard resolution and duration for consistency across compositions.
+# -------------------------------------------------------------------------
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 5.0
+  BlueColor: [0, 0.5, 1]
+  OrangeColor: [1, 0.5, 0]
+  GridX_1: 480
+  GridX_2: 960
+  GridX_3: 1440
+  GridY_1: 540
+
+compositions:
+  # -----------------------------------------------------------------------
+  # COMPOSITION 1: BASIC SHAPES OVERVIEW
+  # Demonstrates the core vector shapes available in the engine.
+  # Layout: 3-Column Standard Grid
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Basic_Shapes"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      # --- TITLE ---
+      - name: "Title_Shapes"
+        type: "Text"
+        sourceText: "01. BASIC SHAPES LIBRARY"
+        centerAnchorPoint: true
+        # Explicit Styling to prevent default inconsistencies
+        properties: 
+           Transform.Position: { value: [960, 150, 0] }
+           "Source Text": { value: { fontSize: 80, font: "Impact", fillColor: [1,1,1] } }
+
+      # --- RECTANGLE (Left) ---
+      # A standard rectangle with rounded corners (Roundness)
+      - name: "Shape_Rectangle"
+        type: "Shape"
+        properties:
+          Contents:
+            - type: "Rect"
+              properties: { Size: { value: [300, 300] }, Roundness: { value: 20 } }
+            - type: "Fill"
+              properties: { Color: { value: "${BlueColor}" } }
+          Transform.Position: { value: ["${GridX_1}", "${GridY_1}", 0] }
+          # Animation: Subtle Scale Pulse
+          Transform.Scale: 
+             animated: true
+             keyframes: 
+               - time: 0
+                 value: [100, 100]
+               - time: 2.5
+                 value: [110, 110]
+               - time: 5
+                 value: [100, 100]
+
+      # --- ELLIPSE (Center) ---
+      # Perfect circle defined by equal Size width/height
+      - name: "Shape_Circle"
+        type: "Shape"
+        properties:
+          Contents:
+             - type: "Ellipse"
+               properties: { Size: { value: [300, 300] } }
+             - type: "Stroke" # Stroke Example
+               properties: { Color: { value: [1,1,1] }, "Stroke Width": { value: 10 } }
+             - type: "Fill"
+               properties: { Color: { value: "${OrangeColor}" } }
+          Transform.Position: { value: ["${GridX_2}", "${GridY_1}", 0] }
+          # Animation: Rotation
+          Transform.Rotation: 
+             animated: true
+             keyframes: 
+               - time: 0
+                 value: 0
+               - time: 5
+                 value: 360
+
+      # --- POLYGON/STAR (Right) ---
+      # Star shape with 5 points
+      - name: "Shape_Star"
+        type: "Shape"
+        properties:
+          Contents:
+             - type: "Star"
+               properties: { Points: { value: 5 }, "Inner Radius": { value: 80 }, "Outer Radius": { value: 160 } }
+             - type: "Fill"
+               properties: { Color: { value: [0.2, 0.8, 0.2] } } # Green
+          Transform.Position: { value: ["${GridX_3}", "${GridY_1}", 0] }
+          # Animation: Opacity Fade In
+          Transform.Opacity: 
+             animated: true
+             keyframes: 
+               - time: 0
+                 value: 0
+               - time: 1
+                 value: 100
+
+      # --- DESCRIPTIVE TEXTS ---
+      - name: "Label_Rect"
+        type: "Text"
+        sourceText: "Rectangle"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: ["${GridX_1}", 800, 0] }, "Source Text": { value: { fontSize: 40 } } }
+      
+      - name: "Label_Circle"
+        type: "Text"
+        sourceText: "Ellipse (Stroke)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: ["${GridX_2}", 800, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+      - name: "Label_Star"
+        type: "Text"
+        sourceText: "Star Polygon"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: ["${GridX_3}", 800, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 2: TRANSFORM PROPERTIES
+  # Demonstrates Position, Scale, Rotation, Opacity animations.
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Transforms"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Title_Transform"
+         type: "Text"
+         sourceText: "02. ANIMATION PROPERTIES"
+         centerAnchorPoint: true
+         properties: 
+             Transform.Position: { value: [960, 150, 0] }
+             "Source Text": { value: { fontSize: 80, font: "Impact" } }
+
+       # Animated Square
+       - name: "Anim_Square"
+         type: "Shape"
+         properties:
+           Contents: [{type: "Rect", properties: {Size: {value: [200,200]}}}, {type: "Fill", properties: {Color: {value: [1,0,1]}}}] # Magenta
+           # Complex Keyframes: Pos + Scale + Rot + Opacity
+           Transform.Position: 
+             animated: true 
+             keyframes: 
+               - time: 0 
+                 value: [200, 540, 0]
+               - time: 5 
+                 value: [1720, 540, 0]
+           Transform.Rotation: 
+             animated: true
+             keyframes: 
+               - time: 0
+                 value: 0
+               - time: 5
+                 value: 720
+           Transform.Scale: 
+             animated: true
+             keyframes: 
+               - time: 0
+                 value: [50, 50]
+               - time: 2.5
+                 value: [150, 150]
+               - time: 5
+                 value: [50, 50]
+           Transform.Opacity: 
+             animated: true
+             keyframes: 
+               - time: 0 
+                 value: 100
+               - time: 2.5 
+                 value: 50
+               - time: 5 
+                 value: 100
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION
+  # Combines both overview comps into a gallery.
+  # -----------------------------------------------------------------------
+  - name: "Comp_Main_01_Tools"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Main_Title"
+         type: "Text"
+         sourceText: "PROJECT 1: TOOLS & SHAPES"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 90, font: "Impact" } } }
+
+       - name: "Ref_Shapes"
+         type: "Pre-comp"
+         source: "Comp_01_Basic_Shapes"
+         properties: { Transform: { Position: { value: [480, 600, 0] }, Scale: { value: [45, 45] } } }
+
+       - name: "Ref_Transforms"
+         type: "Pre-comp"
+         source: "Comp_02_Transforms"
+         properties: { Transform: { Position: { value: [1440, 600, 0] }, Scale: { value: [45, 45] } } }

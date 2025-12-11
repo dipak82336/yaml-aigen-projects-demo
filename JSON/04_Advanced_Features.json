@@ -1,0 +1,789 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_Helper_Vector",
+      "width": 200,
+      "height": 200,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Vector_Shape",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      180,
+                      180
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0.5,
+                      0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 10
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_01_Shy_Switch",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Shy",
+          "type": "Text",
+          "sourceText": "01. SHY SWITCH (HIDE IN TIMELINE)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Visible_Layer",
+          "type": "Text",
+          "sourceText": "I am Visible in Timeline",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                400,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60
+              }
+            }
+          }
+        },
+        {
+          "name": "Shy_Layer_Hidden",
+          "type": "Text",
+          "sourceText": "I am Shy\n(My Layer is Hidden in Timeline)",
+          "attributes": {
+            "shy": true
+          },
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                700,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60,
+                "fillColor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_Rasterize_Quality",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Raster",
+          "type": "Text",
+          "sourceText": "02. RASTERIZE (SUN ICON)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Sharp",
+          "type": "Text",
+          "sourceText": "SHARP (Collapse ON)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                500,
+                300,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40,
+                "fillColor": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Vector_Sharp",
+          "type": "Pre-comp",
+          "source": "Comp_Helper_Vector",
+          "attributes": {
+            "collapseTransformation": true
+          },
+          "properties": {
+            "Transform.Scale": {
+              "value": [
+                400,
+                400
+              ]
+            },
+            "Transform.Position": {
+              "value": [
+                500,
+                600,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Blurry",
+          "type": "Text",
+          "sourceText": "BLURRY (Collapse OFF)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1420,
+                300,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40,
+                "fillColor": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Vector_Blurry",
+          "type": "Pre-comp",
+          "source": "Comp_Helper_Vector",
+          "attributes": {
+            "collapseTransformation": false
+          },
+          "properties": {
+            "Transform.Scale": {
+              "value": [
+                400,
+                400
+              ]
+            },
+            "Transform.Position": {
+              "value": [
+                1420,
+                600,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_03_Motion_Blur",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_MB",
+          "type": "Text",
+          "sourceText": "03. MOTION BLUR",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Blur",
+          "type": "Text",
+          "sourceText": "Orange: Blur ON | Blue: Blur OFF",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                950,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "Fast_Moving_Blurred",
+          "type": "Solid",
+          "attributes": {
+            "motionBlur": true
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0.5,
+                0
+              ]
+            },
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    0,
+                    450,
+                    0
+                  ]
+                },
+                {
+                  "time": 1.0,
+                  "value": [
+                    1920,
+                    450,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Transform.Scale": {
+              "value": [
+                10,
+                10
+              ]
+            }
+          }
+        },
+        {
+          "name": "Fast_Moving_Sharp",
+          "type": "Solid",
+          "attributes": {
+            "motionBlur": false
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                0.5,
+                1
+              ]
+            },
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    0,
+                    650,
+                    0
+                  ]
+                },
+                {
+                  "time": 1.0,
+                  "value": [
+                    1920,
+                    650,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Transform.Scale": {
+              "value": [
+                10,
+                10
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_04_Adj_Layer",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Adj",
+          "type": "Text",
+          "sourceText": "04. ADJUSTMENT LAYER",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Background_Red",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  500,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Background_Green",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1420,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "FX_Adjustment",
+          "type": "Solid",
+          "attributes": {
+            "adjustmentLayer": true
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "effects": {
+            "Blur_Effect": {
+              "name": "Blur_Effect",
+              "matchName": "ADBE Gaussian Blur 2",
+              "properties": {
+                "Blurriness": {
+                  "value": 50
+                },
+                "Repeat Edge Pixels": {
+                  "value": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Adj",
+          "type": "Text",
+          "sourceText": "Blur Effect is only on the Adjustment Layer\nBut it affects the Red/Green squares below.",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                900,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_05_3D_Layer",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_3D",
+          "type": "Text",
+          "sourceText": "05. 3D LAYERS",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Camera_Active",
+          "type": "Camera",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                -2000
+              ]
+            }
+          }
+        },
+        {
+          "name": "Layer_3D_Rotated",
+          "type": "Text",
+          "sourceText": "I AM 3D\n(ROTATING)",
+          "attributes": {
+            "threeDLayer": true
+          },
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Orientation": {
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 100,
+                "fillColor": [
+                  0,
+                  1,
+                  1
+                ],
+                "justification": "Center"
+              }
+            },
+            "Transform.ADBE Rotate Y": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 5,
+                  "value": 360
+                }
+              ]
+            },
+            "Transform.ADBE Rotate X": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 2.5,
+                  "value": 45
+                },
+                {
+                  "time": 5,
+                  "value": 0
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_04_Advanced",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "PROJECT 4: LAYERS & ATTRIBUTES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                80,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Shy",
+          "type": "Pre-comp",
+          "source": "Comp_01_Shy_Switch",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  320,
+                  350,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Raster",
+          "type": "Pre-comp",
+          "source": "Comp_02_Rasterize_Quality",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  350,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Motion",
+          "type": "Pre-comp",
+          "source": "Comp_03_Motion_Blur",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1600,
+                  350,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Adj",
+          "type": "Pre-comp",
+          "source": "Comp_04_Adj_Layer",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  750,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  35,
+                  35
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_3D",
+          "type": "Pre-comp",
+          "source": "Comp_05_3D_Layer",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  750,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  35,
+                  35
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

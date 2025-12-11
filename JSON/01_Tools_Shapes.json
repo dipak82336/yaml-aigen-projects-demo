@@ -1,0 +1,509 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_01_Basic_Shapes",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Shapes",
+          "type": "Text",
+          "sourceText": "01. BASIC SHAPES LIBRARY",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact",
+                "fillColor": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Shape_Rectangle",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      300,
+                      300
+                    ]
+                  },
+                  "ADBE Vector Rect Roundness": {
+                    "value": 20
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0,
+                      0.5,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                480,
+                540,
+                0
+              ]
+            },
+            "Transform.Scale": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 2.5,
+                  "value": [
+                    110,
+                    110
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    100,
+                    100
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Shape_Circle",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      300,
+                      300
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 10
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0.5,
+                      0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Transform.Rotation": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 5,
+                  "value": 360
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Shape_Star",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Star",
+                "properties": {
+                  "ADBE Vector Star Points": {
+                    "value": 5
+                  },
+                  "ADBE Vector Star Inner Radius": {
+                    "value": 80
+                  },
+                  "ADBE Vector Star Outer Radius": {
+                    "value": 160
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Star"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.2,
+                      0.8,
+                      0.2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "value": [
+                1440,
+                540,
+                0
+              ]
+            },
+            "Transform.Opacity": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 1,
+                  "value": 100
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Rect",
+          "type": "Text",
+          "sourceText": "Rectangle",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                480,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Circle",
+          "type": "Text",
+          "sourceText": "Ellipse (Stroke)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Star",
+          "type": "Text",
+          "sourceText": "Star Polygon",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1440,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_Transforms",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Transform",
+          "type": "Text",
+          "sourceText": "02. ANIMATION PROPERTIES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Anim_Square",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      200,
+                      200
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform.Position": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    200,
+                    540,
+                    0
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    1720,
+                    540,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Transform.Rotation": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 0
+                },
+                {
+                  "time": 5,
+                  "value": 720
+                }
+              ]
+            },
+            "Transform.Scale": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": [
+                    50,
+                    50
+                  ]
+                },
+                {
+                  "time": 2.5,
+                  "value": [
+                    150,
+                    150
+                  ]
+                },
+                {
+                  "time": 5,
+                  "value": [
+                    50,
+                    50
+                  ]
+                }
+              ]
+            },
+            "Transform.Opacity": {
+              "animated": true,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "value": 100
+                },
+                {
+                  "time": 2.5,
+                  "value": 50
+                },
+                {
+                  "time": 5,
+                  "value": 100
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_01_Tools",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "PROJECT 1: TOOLS & SHAPES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 90,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Shapes",
+          "type": "Pre-comp",
+          "source": "Comp_01_Basic_Shapes",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Transforms",
+          "type": "Pre-comp",
+          "source": "Comp_02_Transforms",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

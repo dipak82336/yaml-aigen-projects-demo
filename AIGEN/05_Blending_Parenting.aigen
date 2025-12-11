@@ -1,0 +1,224 @@
+template:
+  name: "05_Relationships_Showcase"
+  version: "5.0"
+  author: "ArthaMetrics"
+  description: "Advanced Layer Relationships: Blending Modes, Track Mattes, and Parenting."
+
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 5.0
+  TitleY: 150
+
+compositions:
+  # -----------------------------------------------------------------------
+  # COMPOSITION 1: BLENDING MODES
+  # Demonstrates Add, Multiply, Overlay interactions with movement.
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Blending"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Blend"
+        type: "Text"
+        sourceText: "01. BLENDING MODES"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # BACKGROUND: Multi-Colored Gradient to show blending effects clearly
+      - name: "Back_Gradient_Shape"
+        type: "Shape"
+        properties:
+          Contents:
+             - type: "Rect"
+               properties: { Size: { value: [1920, 500] } }
+             - type: "GradientFill" # NOTE: Engine may just treat as Fill if Grad not fully supported yet, using simpler approach
+               properties: 
+                  Type: { value: 1 } # Linear
+                  Start Point: { value: [-960, 0] }
+                  End Point: { value: [960, 0] }
+                  Colors: { value: [0, 0,0,0,  0.5, 0.5,0.5,0.5,  1, 1,1,1] } # Black -> Grey -> White
+          Transform.Position: { value: [960, 540, 0] }
+
+      # Alternative Simple Background if Gradient is tricky:
+      # Three wide bands: Black, Grey, White
+      - name: "Band_White"
+        type: "Solid"
+        properties: { sourceParameters: { color: [1,1,1] }, Transform: { Position: { value: [1600, 540, 0] }, Scale: { value: [30, 50] } } }
+      - name: "Band_Grey"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0.5,0.5,0.5] }, Transform: { Position: { value: [960, 540, 0] }, Scale: { value: [30, 50] } } }
+      - name: "Band_Black"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0,0,0] }, Transform: { Position: { value: [320, 540, 0] }, Scale: { value: [30, 50] } } }
+
+      # MOVING BLEND LAYERS
+      
+      # ADD (Red) - Moving Left to Right
+      - name: "Blend_Add"
+        type: "Solid" # Red
+        attributes: { blendingMode: 5216 } 
+        properties: 
+           sourceParameters: { color: [1, 0, 0] }
+           Transform.Scale: { value: [30, 30] } # Smaller Box
+           Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [100, 400, 0]}, {time: 5, value: [1820, 400, 0]}]
+      - name: "Label_Add"
+        type: "Text"
+        sourceText: "ADD (Brightens)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [0, -100, 0] }, "Source Text": { value: { fontSize: 40 } } }
+        parent: "Blend_Add" # Follows the box
+
+      # MULTIPLY (Green) - Moving Right to Left
+      - name: "Blend_Multiply"
+        type: "Solid" # Green
+        attributes: { blendingMode: 5214 } 
+        properties: 
+           sourceParameters: { color: [0, 1, 0] }
+           Transform.Scale: { value: [30, 30] }
+           Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [1820, 540, 0]}, {time: 5, value: [100, 540, 0]}]
+      - name: "Label_Mult"
+        type: "Text"
+        sourceText: "MULTIPLY (Darkens)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [0, -100, 0] }, "Source Text": { value: { fontSize: 40 } } }
+        parent: "Blend_Multiply"
+
+      # OVERLAY (Blue) - Moving Left to Right
+      - name: "Blend_Overlay"
+        type: "Solid" # Blue
+        attributes: { blendingMode: 5224 } 
+        properties: 
+           sourceParameters: { color: [0, 0.5, 1] }
+           Transform.Scale: { value: [30, 30] }
+           Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [100, 680, 0]}, {time: 5, value: [1820, 680, 0]}]
+      - name: "Label_Ovr"
+        type: "Text"
+        sourceText: "OVERLAY (Contrast)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [0, -100, 0] }, "Source Text": { value: { fontSize: 40 } } }
+        parent: "Blend_Overlay"
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 2: PARENTING
+  # Demonstrates hierarchical transformation (Child follows Parent).
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Parenting"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Parent"
+        type: "Text"
+        sourceText: "02. PARENTING (HIERARCHY)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # PARENT (White Box) - Moves & Rotates
+      - name: "Parent_Layer"
+        type: "Shape"
+        properties:
+          Contents: [{type: "Rect", properties: {Size: {value: [300,100]}}}, {type: "Fill", properties: {Color: {value: [1,1,1]}}}]
+          Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [300, 540, 0]}, {time: 5.0, value: [1620, 540, 0]}]
+          Transform.Rotation: 
+             animated: true
+             keyframes: [{time: 0, value: 0}, {time: 5.0, value: 360}]
+      - name: "Label_Parent"
+        type: "Text"
+        sourceText: "PARENT"
+        parent: "Parent_Layer"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [0, 0, 0] }, "Source Text": { value: { fontSize: 40, fillColor: [0,0,0] } } }
+
+      # CHILD (Red Circle) - Follows Parent
+      - name: "Child_Layer"
+        type: "Shape"
+        parent: "Parent_Layer" # LINKS TO PARENT
+        properties:
+          Contents: [{type: "Ellipse", properties: {Size: {value: [100,100]}}}, {type: "Fill", properties: {Color: {value: [1,0,0]}}}]
+          # Position is RELATIVE to Parent
+          Transform.Position: { value: [0, 200, 0] } 
+      - name: "Label_Child"
+        type: "Text"
+        sourceText: "CHILD"
+        parent: "Child_Layer"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [0, 80, 0] }, "Source Text": { value: { fontSize: 30 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 3: TRACK MATTE
+  # Demonstrates using one layer to mask another.
+  # -----------------------------------------------------------------------
+  - name: "Comp_03_TrackMatte"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Matte"
+        type: "Text"
+        sourceText: "03. TRACK MATTE (MASKING)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # The Matte (Shape that defines visibility)
+      - name: "Matte_Star"
+        type: "Shape"
+        properties:
+           Contents: [{type: "Star", properties: {Points: {value: 5}, Outer Radius: {value: 300}}}, {type: "Fill", properties: {Color: {value: [1,1,1]}}}]
+           Transform.Position: { value: [960, 540, 0] }
+           Transform.Rotation: { animated: true, keyframes: [{time:0, value:0}, {time:5, value:360}] }
+
+      # The Content (Image/Solid shown only inside the Matte)
+      - name: "Image_Layer"
+        type: "Solid"
+        attributes:
+           trackMatte: { layer: "Matte_Star", mode: "Alpha" } # Linked to specific layer
+        properties: { sourceParameters: { color: [0, 1, 1] } } # Cyan
+      
+      - name: "Label_Note"
+        type: "Text"
+        sourceText: "The Cyan Solid is only visible\ninside the Rotating Star shape."
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 900, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION
+  # -----------------------------------------------------------------------
+  - name: "Comp_Main_05_Relationships"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Main_Title"
+         type: "Text"
+         sourceText: "PROJECT 5: LAYER RELATIONSHIPS"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 90, font: "Impact" } } }
+
+       - name: "Ref_Blending"
+         type: "Pre-comp"
+         source: "Comp_01_Blending"
+         properties: { Transform: { Position: { value: [480, 600, 0] }, Scale: { value: [45, 45] } } }
+
+       - name: "Ref_Parenting"
+         type: "Pre-comp"
+         source: "Comp_02_Parenting"
+         properties: { Transform: { Position: { value: [960, 600, 0] }, Scale: { value: [45, 45] } } }
+
+       - name: "Ref_Matte"
+         type: "Pre-comp"
+         source: "Comp_03_TrackMatte"
+         properties: { Transform: { Position: { value: [1440, 600, 0] }, Scale: { value: [45, 45] } } }

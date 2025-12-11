@@ -1,0 +1,243 @@
+template:
+  name: "03_Timeline_Switches_Showcase"
+  version: "5.0"
+  author: "ArthaMetrics"
+  description: "Demonstration of After Effects Timeline Switches (Shy, Locked, Solo, etc.) for Engine v5.0."
+
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 5.0
+  TitleY: 150
+
+assets:
+  - id: "audio_track_1"
+    path: "e:\\Python\\ArthaMetricsEngine\\Templates\\Audio\\audio.wav"
+    type: "Audio"
+
+compositions:
+  # -----------------------------------------------------------------------
+  # COMPOSITION 1: VISIBILITY (EYE)
+  # Showcases enabling/disabling layer visibility.
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Eye_Visibility"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Eye"
+        type: "Text"
+        sourceText: "01. EYE SWITCH (VISIBILITY)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # Visible Layer (Green)
+      - name: "Layer_Visible"
+        type: "Solid"
+        attributes: { label: 9 } # Green Label
+        properties: { sourceParameters: { color: [0, 1, 0] }, Transform.Position: { value: [500, 540, 0] } }
+      - name: "Label_Visible"
+        type: "Text"
+        sourceText: "Visible Layer\n(enabled: true)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [500, 800, 0] }, "Source Text": { value: { fontSize: 40, justification: "Center" } } }
+
+      # Hidden Layer (Red) - Controlled by 'enabled: false'
+      - name: "Layer_Hidden"
+        type: "Solid"
+        enabled: false # HIDDEN IN AE
+        attributes: { label: 1 } # Red Label
+        properties: { sourceParameters: { color: [1, 0, 0] }, Transform.Position: { value: [1420, 540, 0] } }
+      # Note: We place text HERE to say "Where is it?" because the red layer itself is invisible
+      - name: "Label_Hidden"
+        type: "Text"
+        sourceText: "Invisible Layer\n(enabled: false)\n[Red Box Hidden]"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [1420, 540, 0] }, "Source Text": { value: { fontSize: 50, fillColor: [0.5,0.5,0.5] } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 2: AUDIO (MUTE)
+  # Showcases enabling/disabling audio tracks.
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Audio_Switch"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Audio"
+        type: "Text"
+        sourceText: "02. AUDIO SWITCH (MUTE)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # ACTIVE Audio Track
+      - name: "Audio_Active"
+        type: "Audio"
+        assetId: "audio_track_1"
+        attributes: { audioEnabled: true, label: 9 }
+      - name: "Icon_Speaker_ON"
+        type: "Solid" # Visual Representation
+        properties: { sourceParameters: { color: [0, 1, 0] }, Transform: { Position: { value: [500, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Audio_ON"
+        type: "Text"
+        sourceText: "Audio ON\n(audioEnabled: true)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [500, 800, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+      # MUTED Audio Track
+      - name: "Audio_Muted"
+        type: "Audio"
+        assetId: "audio_track_1"
+        attributes: { audioEnabled: false, label: 1 } # MUTED
+      - name: "Icon_Speaker_OFF"
+        type: "Solid" # Visual Representation
+        properties: { sourceParameters: { color: [1, 0, 0] }, Transform: { Position: { value: [1420, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Audio_OFF"
+        type: "Text"
+        sourceText: "Audio MUTED\n(audioEnabled: false)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [1420, 800, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 3: SOLO (ISOLATION)
+  # Showcases Solo switch explicitly.
+  # -----------------------------------------------------------------------
+  - name: "Comp_03_Solo_Switch"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      # This layer will be ignored in Preview because another layer is Solo'd
+      - name: "Back_Layer_Ignored"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0.2, 0.2, 0.2] } } # Dark Grey
+
+      # Solo Layer
+      - name: "Solo_Layer"
+        type: "Text"
+        sourceText: "I AM SOLO'D"
+        attributes: { solo: true, label: 6 } # Pink Label
+        centerAnchorPoint: true
+        properties: 
+           Transform.Position: { value: [960, 540, 0] }
+           "Source Text": { value: { fontSize: 100, fillColor: [1,0.5,0] } }
+      
+      - name: "Label_Solo"
+        type: "Text"
+        sourceText: "(Background Grey layer is hidden because this text is Solo'd)"
+        centerAnchorPoint: true
+        attributes: { solo: true } # Must also be solo'd to be seen!
+        properties: { Transform.Position: { value: [960, 700, 0] }, "Source Text": { value: { fontSize: 30 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 4: LOCK (PROTECTION)
+  # Showcases Locked layers.
+  # -----------------------------------------------------------------------
+  - name: "Comp_04_Lock_Protection"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Lock"
+        type: "Text"
+        sourceText: "04. LOCK SWITCH"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # Locked Layer (Cannot Select)
+      - name: "Locked_BG"
+        type: "Solid"
+        attributes: { locked: true, label: 0 } # None Label
+        properties: { sourceParameters: { color: [0.3, 0, 0] }, Transform: { Position: { value: [500, 540, 0] }, Scale: { value: [30,30] } } }
+      - name: "Label_Locked"
+        type: "Text"
+        sourceText: "LOCKED BG\n(Cannot Select)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [500, 540, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+      # Unlocked Layer (Can Select)
+      - name: "Unlocked_BG"
+        type: "Solid"
+        attributes: { locked: false, label: 9 } # Green Label
+        properties: { sourceParameters: { color: [0, 0.3, 0] }, Transform: { Position: { value: [1420, 540, 0] }, Scale: { value: [30,30] } } }
+      - name: "Label_Unlocked"
+        type: "Text"
+        sourceText: "UNLOCKED BG\n(Editable)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [1420, 540, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 5: LABEL COLORS
+  # Demonstrates visual organization via labels.
+  # -----------------------------------------------------------------------
+  - name: "Comp_05_Label_Colors"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Labels"
+        type: "Text"
+        sourceText: "05. LABEL COLORS"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      - name: "Label_Red_1"
+        type: "Solid"
+        attributes: { label: 1 }
+        properties: { sourceParameters: { color: [1,0,0] }, Transform: { Position: { value: [480, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Yell_2"
+        type: "Solid"
+        attributes: { label: 2 }
+        properties: { sourceParameters: { color: [1,1,0] }, Transform: { Position: { value: [720, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Grn_9"
+        type: "Solid"
+        attributes: { label: 9 }
+        properties: { sourceParameters: { color: [0,1,0] }, Transform: { Position: { value: [960, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Blue_8"
+        type: "Solid"
+        attributes: { label: 8 }
+        properties: { sourceParameters: { color: [0,0,1] }, Transform: { Position: { value: [1200, 540, 0] }, Scale: { value: [20,20] } } }
+      - name: "Label_Prp_10"
+        type: "Solid"
+        attributes: { label: 10 }
+        properties: { sourceParameters: { color: [0.5,0,0.5] }, Transform: { Position: { value: [1440, 540, 0] }, Scale: { value: [20,20] } } }
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION
+  # -----------------------------------------------------------------------
+  - name: "Comp_Main_03_Timeline"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Main_Title"
+        type: "Text"
+        sourceText: "PROJECT 3: TIMELINE SWITCHES"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 90, font: "Impact" } } }
+
+      - name: "Ref_Eye"
+        type: "Pre-comp"
+        source: "Comp_01_Eye_Visibility"
+        properties: { Transform: { Position: { value: [480, 400, 0] }, Scale: { value: [40, 40] } } }
+
+      - name: "Ref_Audio"
+        type: "Pre-comp"
+        source: "Comp_02_Audio_Switch"
+        properties: { Transform: { Position: { value: [1440, 400, 0] }, Scale: { value: [40, 40] } } }
+
+      - name: "Ref_Solo"
+        type: "Pre-comp"
+        source: "Comp_03_Solo_Switch"
+        properties: { Transform: { Position: { value: [480, 800, 0] }, Scale: { value: [40, 40] } } }
+
+      - name: "Ref_Lock"
+        type: "Pre-comp"
+        source: "Comp_04_Lock_Protection"
+        properties: { Transform: { Position: { value: [1440, 800, 0] }, Scale: { value: [40, 40] } } }

@@ -1,0 +1,790 @@
+{
+  "projectSettings": {},
+  "assets": [
+    {
+      "id": "audio_track_1",
+      "path": "e:\\Python\\ArthaMetricsEngine\\Templates\\Audio\\audio.wav",
+      "type": "Audio"
+    }
+  ],
+  "compositions": [
+    {
+      "name": "Comp_01_Eye_Visibility",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Eye",
+          "type": "Text",
+          "sourceText": "01. EYE SWITCH (VISIBILITY)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Layer_Visible",
+          "type": "Solid",
+          "attributes": {
+            "label": 9
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                0
+              ]
+            },
+            "Transform.Position": {
+              "value": [
+                500,
+                540,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Visible",
+          "type": "Text",
+          "sourceText": "Visible Layer\n(enabled: true)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                500,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40,
+                "justification": "Center"
+              }
+            }
+          }
+        },
+        {
+          "name": "Layer_Hidden",
+          "type": "Solid",
+          "enabled": false,
+          "attributes": {
+            "label": 1
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0,
+                0
+              ]
+            },
+            "Transform.Position": {
+              "value": [
+                1420,
+                540,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label_Hidden",
+          "type": "Text",
+          "sourceText": "Invisible Layer\n(enabled: false)\n[Red Box Hidden]",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1420,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 50,
+                "fillColor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_Audio_Switch",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Audio",
+          "type": "Text",
+          "sourceText": "02. AUDIO SWITCH (MUTE)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Audio_Active",
+          "type": "Audio",
+          "assetId": "audio_track_1",
+          "attributes": {
+            "audioEnabled": true,
+            "label": 9
+          }
+        },
+        {
+          "name": "Icon_Speaker_ON",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  500,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Audio_ON",
+          "type": "Text",
+          "sourceText": "Audio ON\n(audioEnabled: true)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                500,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "Audio_Muted",
+          "type": "Audio",
+          "assetId": "audio_track_1",
+          "attributes": {
+            "audioEnabled": false,
+            "label": 1
+          }
+        },
+        {
+          "name": "Icon_Speaker_OFF",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1420,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Audio_OFF",
+          "type": "Text",
+          "sourceText": "Audio MUTED\n(audioEnabled: false)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1420,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_03_Solo_Switch",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Back_Layer_Ignored",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.2,
+                0.2,
+                0.2
+              ]
+            }
+          }
+        },
+        {
+          "name": "Solo_Layer",
+          "type": "Text",
+          "sourceText": "I AM SOLO'D",
+          "attributes": {
+            "solo": true,
+            "label": 6
+          },
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 100,
+                "fillColor": [
+                  1,
+                  0.5,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Solo",
+          "type": "Text",
+          "sourceText": "(Background Grey layer is hidden because this text is Solo'd)",
+          "centerAnchorPoint": true,
+          "attributes": {
+            "solo": true
+          },
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                700,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 30
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_04_Lock_Protection",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Lock",
+          "type": "Text",
+          "sourceText": "04. LOCK SWITCH",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Locked_BG",
+          "type": "Solid",
+          "attributes": {
+            "locked": true,
+            "label": 0
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.3,
+                0,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  500,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Locked",
+          "type": "Text",
+          "sourceText": "LOCKED BG\n(Cannot Select)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                500,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "Unlocked_BG",
+          "type": "Solid",
+          "attributes": {
+            "locked": false,
+            "label": 9
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                0.3,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1420,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  30,
+                  30
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Unlocked",
+          "type": "Text",
+          "sourceText": "UNLOCKED BG\n(Editable)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1420,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_05_Label_Colors",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Labels",
+          "type": "Text",
+          "sourceText": "05. LABEL COLORS",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                150,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Red_1",
+          "type": "Solid",
+          "attributes": {
+            "label": 1
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                0,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Yell_2",
+          "type": "Solid",
+          "attributes": {
+            "label": 2
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                1,
+                1,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  720,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Grn_9",
+          "type": "Solid",
+          "attributes": {
+            "label": 9
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                1,
+                0
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Blue_8",
+          "type": "Solid",
+          "attributes": {
+            "label": 8
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0,
+                0,
+                1
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1200,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Prp_10",
+          "type": "Solid",
+          "attributes": {
+            "label": 10
+          },
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.5,
+                0,
+                0.5
+              ]
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  540,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_03_Timeline",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "PROJECT 3: TIMELINE SWITCHES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 90,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Eye",
+          "type": "Pre-comp",
+          "source": "Comp_01_Eye_Visibility",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  400,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  40,
+                  40
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Audio",
+          "type": "Pre-comp",
+          "source": "Comp_02_Audio_Switch",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  400,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  40,
+                  40
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Solo",
+          "type": "Pre-comp",
+          "source": "Comp_03_Solo_Switch",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  800,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  40,
+                  40
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Lock",
+          "type": "Pre-comp",
+          "source": "Comp_04_Lock_Protection",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  800,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  40,
+                  40
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

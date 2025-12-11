@@ -1,0 +1,1319 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_01_MakeItMove",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 60.0,
+      "duration": 10.0,
+      "layers": [
+        {
+          "name": "BG",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.96,
+                0.96,
+                0.94
+              ]
+            }
+          }
+        },
+        {
+          "name": "Text_Make_Ghost",
+          "type": "Text",
+          "sourceText": "MAKE",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 600,
+                "font": "Impact",
+                "fillColor": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "strokeColor": [
+                  0.07,
+                  0.07,
+                  0.07
+                ],
+                "strokeWidth": 5,
+                "justification": "Center"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Scale": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0.1,
+                    "value": [
+                      300,
+                      300
+                    ]
+                  },
+                  {
+                    "time": 0.7,
+                    "value": [
+                      110,
+                      110
+                    ],
+                    "outEase": {
+                      "speed": 0,
+                      "influence": 90
+                    }
+                  }
+                ]
+              },
+              "Opacity": {
+                "value": 20
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_Make",
+          "type": "Text",
+          "sourceText": "MAKE",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 600,
+                "font": "Impact",
+                "fillColor": [
+                  0.07,
+                  0.07,
+                  0.07
+                ],
+                "justification": "Center"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Scale": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": [
+                      300,
+                      300
+                    ]
+                  },
+                  {
+                    "time": 0.6,
+                    "value": [
+                      100,
+                      100
+                    ],
+                    "outEase": {
+                      "speed": 0,
+                      "influence": 90
+                    }
+                  }
+                ]
+              },
+              "Opacity": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": 0
+                  },
+                  {
+                    "time": 0.1,
+                    "value": 100
+                  },
+                  {
+                    "time": 1.2,
+                    "value": 100
+                  },
+                  {
+                    "time": 1.25,
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_It",
+          "type": "Text",
+          "sourceText": "IT",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 200,
+                "font": "Helvetica-Bold",
+                "fillColor": [
+                  0.16,
+                  0.38,
+                  1.0
+                ],
+                "justification": "Center"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 1.2,
+                    "value": [
+                      1920,
+                      540
+                    ]
+                  },
+                  {
+                    "time": 1.6,
+                    "value": [
+                      960,
+                      540
+                    ],
+                    "outEase": {
+                      "speed": 0,
+                      "influence": 85
+                    }
+                  }
+                ]
+              },
+              "Opacity": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 1.2,
+                    "value": 100
+                  },
+                  {
+                    "time": 2.5,
+                    "value": 100
+                  },
+                  {
+                    "time": 2.6,
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_Move",
+          "type": "Text",
+          "sourceText": "MOVE",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 400,
+                "font": "Impact",
+                "fillColor": [
+                  0.07,
+                  0.07,
+                  0.07
+                ],
+                "justification": "Center"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Scale": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 2.6,
+                    "value": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "time": 3.2,
+                    "value": [
+                      150,
+                      150
+                    ],
+                    "outEase": {
+                      "speed": 0,
+                      "influence": 90
+                    }
+                  }
+                ]
+              },
+              "Opacity": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 2.6,
+                    "value": 100
+                  },
+                  {
+                    "time": 4.0,
+                    "value": 100
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Burst_Line",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1920,
+                      50
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.8,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Scale": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 2.6,
+                    "value": [
+                      0,
+                      100
+                    ]
+                  },
+                  {
+                    "time": 3.0,
+                    "value": [
+                      100,
+                      100
+                    ],
+                    "outEase": {
+                      "speed": 0,
+                      "influence": 80
+                    }
+                  }
+                ]
+              },
+              "Rotation": {
+                "value": 45
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_ActiveGrid",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 60.0,
+      "duration": 10.0,
+      "layers": [
+        {
+          "name": "BG",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.07,
+                0.07,
+                0.07
+              ]
+            }
+          }
+        },
+        {
+          "name": "Grid_H",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1920,
+                      2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.96,
+                      0.96,
+                      0.94
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": [
+                      960,
+                      0
+                    ]
+                  },
+                  {
+                    "time": 4,
+                    "value": [
+                      960,
+                      1080
+                    ]
+                  }
+                ]
+              },
+              "Opacity": {
+                "value": 30
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_V",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      2,
+                      1080
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.96,
+                      0.96,
+                      0.94
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": [
+                      0,
+                      540
+                    ]
+                  },
+                  {
+                    "time": 4,
+                    "value": [
+                      1920,
+                      540
+                    ]
+                  }
+                ]
+              },
+              "Opacity": {
+                "value": 30
+              }
+            }
+          }
+        },
+        {
+          "name": "Title_Sys",
+          "type": "Text",
+          "sourceText": "SYSTEM",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 300,
+                "font": "Helvetica-Bold",
+                "fillColor": [
+                  0.96,
+                  0.96,
+                  0.94
+                ],
+                "justification": "Left"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  100,
+                  400
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Title_Check",
+          "type": "Text",
+          "sourceText": "CHECK",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 300,
+                "font": "Helvetica-Bold",
+                "fillColor": [
+                  0.8,
+                  1.0,
+                  0.0
+                ],
+                "justification": "Left"
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  100,
+                  700
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Data_Text",
+          "type": "Text",
+          "sourceText": "X: 942.02\nY: 102.44\nZ: 000.00",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 40,
+                "font": "Courier New",
+                "fillColor": [
+                  0.16,
+                  0.38,
+                  1.0
+                ],
+                "justification": "Right",
+                "leading": 50
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  1800,
+                  1000
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_03_Orbit",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 60.0,
+      "duration": 10.0,
+      "layers": [
+        {
+          "name": "BG",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.96,
+                0.96,
+                0.94
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gravity_Well",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      400,
+                      400
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      0.07,
+                      0.07,
+                      0.07
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 20
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.9,
+                      0.9,
+                      0.9
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Scale": {
+                "expression": "value + [Math.sin(time*5)*10, Math.sin(time*5)*10]"
+              }
+            }
+          }
+        },
+        {
+          "name": "Satellite_Trail2",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      60,
+                      60
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.5,
+                      0.5,
+                      0.5
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "expression": "var t = time - 0.1; var center = [960, 540]; var radius = 450; var speed = 2; [center[0] + Math.cos(t*speed)*radius, center[1] + Math.sin(t*speed)*radius]"
+              },
+              "Opacity": {
+                "value": 30
+              }
+            }
+          }
+        },
+        {
+          "name": "Satellite_Trail1",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      80,
+                      80
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.3,
+                      0.3,
+                      0.3
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "expression": "var t = time - 0.05; var center = [960, 540]; var radius = 450; var speed = 2; [center[0] + Math.cos(t*speed)*radius, center[1] + Math.sin(t*speed)*radius]"
+              },
+              "Opacity": {
+                "value": 60
+              }
+            }
+          }
+        },
+        {
+          "name": "Satellite",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      100,
+                      100
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.16,
+                      0.38,
+                      1.0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "expression": "var center = [960, 540]; var radius = 450; var speed = 2; [center[0] + Math.cos(time*speed)*radius, center[1] + Math.sin(time*speed)*radius]"
+              },
+              "Rotation": {
+                "expression": "time * 100"
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Orbiter",
+          "type": "Text",
+          "sourceText": "SATELLITE",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Courier New",
+                "fillColor": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "Transform": {
+              "Position": {
+                "expression": "thisComp.layer('Satellite').transform.position"
+              },
+              "Opacity": {
+                "expression": "100"
+              },
+              "Rotation": {
+                "value": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "Beam",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      450,
+                      10
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.07,
+                      0.07,
+                      0.07
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  540
+                ]
+              },
+              "Anchor Point": {
+                "value": [
+                  0,
+                  5
+                ]
+              },
+              "Rotation": {
+                "expression": "var speed = 2; radiansToDegrees(Math.atan2(Math.sin(time*speed), Math.cos(time*speed)))"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10_Text_Motion_Main",
+      "width": 1080,
+      "height": 1920,
+      "frameRate": 60.0,
+      "duration": 10.0,
+      "layers": [
+        {
+          "name": "BG_Main",
+          "type": "Solid",
+          "properties": {
+            "sourceParameters": {
+              "color": [
+                0.02,
+                0.02,
+                0.03
+              ]
+            }
+          }
+        },
+        {
+          "name": "Particles",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      30,
+                      30
+                    ]
+                  },
+                  "ADBE Vector Rect Position": {
+                    "value": [
+                      200,
+                      200
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      20,
+                      20
+                    ]
+                  },
+                  "ADBE Vector Rect Position": {
+                    "value": [
+                      800,
+                      1500
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      40,
+                      40
+                    ]
+                  },
+                  "ADBE Vector Rect Position": {
+                    "value": [
+                      600,
+                      900
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.1,
+                      0.15,
+                      0.2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "animated": true,
+                "keyframes": [
+                  {
+                    "time": 0,
+                    "value": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "time": 10,
+                    "value": [
+                      0,
+                      -200
+                    ]
+                  }
+                ]
+              },
+              "Opacity": {
+                "value": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "Header_BG",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1080,
+                      250
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.16,
+                      0.38,
+                      1.0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  125
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "KINETIC\nSHOWCASE",
+          "properties": {
+            "Source Text": {
+              "value": {
+                "fontSize": 100,
+                "font": "Impact",
+                "fillColor": [
+                  0.96,
+                  0.96,
+                  0.94
+                ],
+                "justification": "Center",
+                "leading": 100
+              }
+            },
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  125
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Card_01_BG",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1000,
+                      480
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.1,
+                      0.1,
+                      0.1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  550
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Section_A",
+          "type": "Pre-comp",
+          "source": "Comp_01_MakeItMove",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  550
+                ]
+              },
+              "Scale": {
+                "value": [
+                  50,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Card_02_BG",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1000,
+                      480
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.1,
+                      0.1,
+                      0.1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  1080
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Section_B",
+          "type": "Pre-comp",
+          "source": "Comp_02_ActiveGrid",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  1080
+                ]
+              },
+              "Scale": {
+                "value": [
+                  50,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Card_03_BG",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1000,
+                      480
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.1,
+                      0.1,
+                      0.1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  1610
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Section_C",
+          "type": "Pre-comp",
+          "source": "Comp_03_Orbit",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  1610
+                ]
+              },
+              "Scale": {
+                "value": [
+                  50,
+                  50
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Frame_Border",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Rect",
+                "properties": {
+                  "ADBE Vector Rect Size": {
+                    "value": [
+                      1040,
+                      1880
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Rect"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      0.8,
+                      1.0,
+                      0.0
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 20
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  960
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Vignette_Overlay",
+          "type": "Shape",
+          "properties": {
+            "Contents": [
+              {
+                "type": "Ellipse",
+                "properties": {
+                  "ADBE Vector Ellipse Size": {
+                    "value": [
+                      1500,
+                      2500
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Ellipse"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 600
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              }
+            ],
+            "Transform": {
+              "Position": {
+                "value": [
+                  540,
+                  960
+                ]
+              },
+              "Opacity": {
+                "value": 40
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

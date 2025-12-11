@@ -1,0 +1,120 @@
+template:
+  name: "02_Typography_Showcase"
+  version: "5.0"
+  author: "ArthaMetrics"
+  description: "Advanced Text Layout and Alignment features, corrected for Engine v5.0."
+
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 5.0
+  Col1_X: 320
+  Col2_X: 960
+  Col3_X: 1600
+  Row1_Y: 200
+  Row2_Y: 540
+  Row3_Y: 880
+
+compositions:
+  # -----------------------------------------------------------------------
+  # COMPOSITION 1: ALIGNMENT & JUSTIFICATION
+  # Showcases Left, Center, Right aligned text in a 3-column grid.
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Alignment"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Align"
+        type: "Text"
+        sourceText: "01. TEXT ALIGNMENT"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # LEFT ALIGNED (Column 1)
+      - name: "Text_Left"
+        type: "Text"
+        sourceText: "Left Aligned\nLine Two\nShort"
+        # justification: "Left" (Note: Engine auto-handles justification/paragraph)
+        centerAnchorPoint: true
+        properties: 
+           Transform.Position: { value: ["${Col1_X}", "${Row2_Y}", 0] }
+           "Source Text": { value: { fontSize: 50, justification: "Left" } } # Explicit justification in JSON
+      
+      # CENTER ALIGNED (Column 2)
+      - name: "Text_Center"
+        type: "Text"
+        sourceText: "Center Aligned\nMiddle Line\nCentered"
+        centerAnchorPoint: true
+        properties: 
+           Transform.Position: { value: ["${Col2_X}", "${Row2_Y}", 0] }
+           "Source Text": { value: { fontSize: 50, justification: "Center", fillColor: [1,1,0] } }
+
+      # RIGHT ALIGNED (Column 3)
+      - name: "Text_Right"
+        type: "Text"
+        sourceText: "Right Aligned\nEnd Line\nLonger Text Line"
+        centerAnchorPoint: true
+        properties: 
+           Transform.Position: { value: ["${Col3_X}", "${Row2_Y}", 0] }
+           "Source Text": { value: { fontSize: 50, justification: "Right", fillColor: [0,1,1] } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 2: FONT STYLES
+  # Demonstrates mixing Font Families and Weights.
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Fonts"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Title_Fonts"
+         type: "Text"
+         sourceText: "02. FONT FAMILIES"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+       - name: "Font_Serif"
+         type: "Text"
+         sourceText: "Serif Font (Times New Roman)"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 400, 0] }, "Source Text": { value: { fontSize: 60, font: "TimesNewRomanPSMT" } } }
+
+       - name: "Font_Sans"
+         type: "Text"
+         sourceText: "Sans-Serif Font (Arial)"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 600, 0] }, "Source Text": { value: { fontSize: 60, font: "ArialMT" } } }
+
+       - name: "Font_Mono"
+         type: "Text"
+         sourceText: "Monospace Font (Courier)"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 800, 0] }, "Source Text": { value: { fontSize: 60, font: "Courier", fillColor: [0,1,0] } } }
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION
+  # -----------------------------------------------------------------------
+  - name: "Comp_Main_02_Typography"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Main_Title"
+         type: "Text"
+         sourceText: "PROJECT 2: TYPOGRAPHY"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 100, 0] }, "Source Text": { value: { fontSize: 90, font: "Impact" } } }
+
+       - name: "Ref_Align"
+         type: "Pre-comp"
+         source: "Comp_01_Alignment"
+         properties: { Transform: { Position: { value: [480, 600, 0] }, Scale: { value: [45, 45] } } }
+
+       - name: "Ref_Fonts"
+         type: "Pre-comp"
+         source: "Comp_02_Fonts"
+         properties: { Transform: { Position: { value: [1440, 600, 0] }, Scale: { value: [45, 45] } } }

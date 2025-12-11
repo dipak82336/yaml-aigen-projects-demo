@@ -1,0 +1,173 @@
+{
+  "projectSettings": {},
+  "assets": [
+    {
+      "id": "icon_circle",
+      "path": "e:/Python/ArthaMetricsEngine/Templates/Assets/SVG/test_circle.png",
+      "type": "Image"
+    },
+    {
+      "id": "icon_rect",
+      "path": "e:/Python/ArthaMetricsEngine/Templates/Assets/SVG/test_rect.png",
+      "type": "Image"
+    },
+    {
+      "id": "icon_logo",
+      "path": "e:/Python/ArthaMetricsEngine/Templates/Assets/SVG/test_logo.png",
+      "type": "Image"
+    }
+  ],
+  "compositions": [
+    {
+      "name": "Comp_01_SVG_Test",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title",
+          "type": "Text",
+          "sourceText": "08. SVG INTEGRATION TEST",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80
+              }
+            }
+          }
+        },
+        {
+          "name": "SVG_Circle",
+          "type": "Image",
+          "assetId": "icon_circle",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  500,
+                  500,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Circle",
+          "type": "Text",
+          "sourceText": "Circle.svg -> PNG",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                500,
+                700,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "SVG_Rect",
+          "type": "Image",
+          "assetId": "icon_rect",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  960,
+                  500,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Rect",
+          "type": "Text",
+          "sourceText": "Rect.svg -> PNG",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                700,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        },
+        {
+          "name": "SVG_Logo",
+          "type": "Image",
+          "assetId": "icon_logo",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1420,
+                  500,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Label_Logo",
+          "type": "Text",
+          "sourceText": "Logo.svg -> PNG",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1420,
+                700,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 40
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_08_SVG",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Ref_Test",
+          "type": "Pre-comp",
+          "source": "Comp_01_SVG_Test"
+        }
+      ]
+    }
+  ]
+}

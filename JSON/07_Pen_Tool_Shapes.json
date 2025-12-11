@@ -1,0 +1,1510 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_Square",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Square_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          -150,
+                          -150
+                        ],
+                        [
+                          150,
+                          -150
+                        ],
+                        [
+                          150,
+                          150
+                        ],
+                        [
+                          -150,
+                          150
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0.2,
+                      0.2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Triangle",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Triangle_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                600,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -250
+                        ],
+                        [
+                          250,
+                          200
+                        ],
+                        [
+                          -250,
+                          200
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.2,
+                      1,
+                      0.2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Circle",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Circle_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -200
+                        ],
+                        [
+                          200,
+                          0
+                        ],
+                        [
+                          0,
+                          200
+                        ],
+                        [
+                          -200,
+                          0
+                        ]
+                      ],
+                      "inTangents": [
+                        [
+                          -110,
+                          0
+                        ],
+                        [
+                          0,
+                          -110
+                        ],
+                        [
+                          110,
+                          0
+                        ],
+                        [
+                          0,
+                          110
+                        ]
+                      ],
+                      "outTangents": [
+                        [
+                          110,
+                          0
+                        ],
+                        [
+                          0,
+                          110
+                        ],
+                        [
+                          -110,
+                          0
+                        ],
+                        [
+                          0,
+                          -110
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.2,
+                      0.2,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Diamond",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Diamond_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -250
+                        ],
+                        [
+                          200,
+                          0
+                        ],
+                        [
+                          0,
+                          250
+                        ],
+                        [
+                          -200,
+                          0
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      1,
+                      0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Heart",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Heart_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -100
+                        ],
+                        [
+                          160,
+                          -40
+                        ],
+                        [
+                          0,
+                          180
+                        ],
+                        [
+                          -160,
+                          -40
+                        ]
+                      ],
+                      "inTangents": [
+                        [
+                          -90,
+                          -70
+                        ],
+                        [
+                          0,
+                          -80
+                        ],
+                        [
+                          90,
+                          -50
+                        ],
+                        [
+                          0,
+                          90
+                        ]
+                      ],
+                      "outTangents": [
+                        [
+                          90,
+                          -70
+                        ],
+                        [
+                          0,
+                          90
+                        ],
+                        [
+                          -90,
+                          -50
+                        ],
+                        [
+                          0,
+                          -80
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0,
+                      0.6
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Star",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Star_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -200
+                        ],
+                        [
+                          50,
+                          -50
+                        ],
+                        [
+                          200,
+                          -50
+                        ],
+                        [
+                          80,
+                          40
+                        ],
+                        [
+                          120,
+                          180
+                        ],
+                        [
+                          0,
+                          100
+                        ],
+                        [
+                          -120,
+                          180
+                        ],
+                        [
+                          -80,
+                          40
+                        ],
+                        [
+                          -200,
+                          -50
+                        ],
+                        [
+                          -50,
+                          -50
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      0.5,
+                      0
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Hexagon",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Hex_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          100,
+                          -173
+                        ],
+                        [
+                          200,
+                          0
+                        ],
+                        [
+                          100,
+                          173
+                        ],
+                        [
+                          -100,
+                          173
+                        ],
+                        [
+                          -200,
+                          0
+                        ],
+                        [
+                          -100,
+                          -173
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.5,
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Cross",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Cross_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          -50,
+                          -200
+                        ],
+                        [
+                          50,
+                          -200
+                        ],
+                        [
+                          50,
+                          -50
+                        ],
+                        [
+                          200,
+                          -50
+                        ],
+                        [
+                          200,
+                          50
+                        ],
+                        [
+                          50,
+                          50
+                        ],
+                        [
+                          50,
+                          200
+                        ],
+                        [
+                          -50,
+                          200
+                        ],
+                        [
+                          -50,
+                          50
+                        ],
+                        [
+                          -200,
+                          50
+                        ],
+                        [
+                          -200,
+                          -50
+                        ],
+                        [
+                          -50,
+                          -50
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Arrow",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Arrow_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          -100,
+                          -50
+                        ],
+                        [
+                          50,
+                          -50
+                        ],
+                        [
+                          50,
+                          -150
+                        ],
+                        [
+                          200,
+                          0
+                        ],
+                        [
+                          50,
+                          150
+                        ],
+                        [
+                          50,
+                          50
+                        ],
+                        [
+                          -100,
+                          50
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.5,
+                      0.5,
+                      0.5
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Lightning",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Bolt_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          50,
+                          -200
+                        ],
+                        [
+                          -50,
+                          0
+                        ],
+                        [
+                          20,
+                          0
+                        ],
+                        [
+                          -60,
+                          200
+                        ],
+                        [
+                          80,
+                          20
+                        ],
+                        [
+                          -10,
+                          20
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      1,
+                      1,
+                      0.2
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Moon",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Moon_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          0,
+                          -200
+                        ],
+                        [
+                          0,
+                          200
+                        ]
+                      ],
+                      "inTangents": [
+                        [
+                          150,
+                          0
+                        ],
+                        [
+                          150,
+                          0
+                        ]
+                      ],
+                      "outTangents": [
+                        [
+                          -150,
+                          0
+                        ],
+                        [
+                          -50,
+                          0
+                        ]
+                      ],
+                      "closed": true
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Fill",
+                "properties": {
+                  "ADBE Vector Fill Color": {
+                    "value": [
+                      0.9,
+                      0.9,
+                      1
+                    ]
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Fill"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Curve",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Ribbon_Path",
+          "type": "Shape",
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Contents": [
+              {
+                "type": "Path",
+                "properties": {
+                  "ADBE Vector Shape": {
+                    "value": {
+                      "vertices": [
+                        [
+                          -400,
+                          0
+                        ],
+                        [
+                          -200,
+                          100
+                        ],
+                        [
+                          200,
+                          -100
+                        ],
+                        [
+                          400,
+                          0
+                        ]
+                      ],
+                      "inTangents": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          -100,
+                          0
+                        ],
+                        [
+                          -100,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "outTangents": [
+                        [
+                          100,
+                          0
+                        ],
+                        [
+                          100,
+                          0
+                        ],
+                        [
+                          100,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "closed": false
+                    }
+                  }
+                },
+                "matchName": "ADBE Vector Shape - Group"
+              },
+              {
+                "type": "Stroke",
+                "properties": {
+                  "ADBE Vector Stroke Color": {
+                    "value": [
+                      1,
+                      0,
+                      1
+                    ]
+                  },
+                  "ADBE Vector Stroke Width": {
+                    "value": 15
+                  }
+                },
+                "matchName": "ADBE Vector Graphic - Stroke"
+              },
+              {
+                "type": "Trim Paths",
+                "properties": {
+                  "End": {
+                    "animated": true,
+                    "keyframes": [
+                      {
+                        "time": 0,
+                        "value": 0
+                      },
+                      {
+                        "time": 4,
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_07_Pen",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title",
+          "type": "Text",
+          "sourceText": "PROJECT 7: 12 DRAWING ANIMATIONS",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                60,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_01_Square",
+          "type": "Pre-comp",
+          "source": "Comp_Square",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  240,
+                  250,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_02_Triangle",
+          "type": "Pre-comp",
+          "source": "Comp_Triangle",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  720,
+                  250,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_03_Circle",
+          "type": "Pre-comp",
+          "source": "Comp_Circle",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1200,
+                  250,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_04_Diamond",
+          "type": "Pre-comp",
+          "source": "Comp_Diamond",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1680,
+                  250,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_05_Heart",
+          "type": "Pre-comp",
+          "source": "Comp_Heart",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  240,
+                  550,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_06_Star",
+          "type": "Pre-comp",
+          "source": "Comp_Star",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  720,
+                  550,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_07_Hexagon",
+          "type": "Pre-comp",
+          "source": "Comp_Hexagon",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1200,
+                  550,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_08_Cross",
+          "type": "Pre-comp",
+          "source": "Comp_Cross",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1680,
+                  550,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_09_Arrow",
+          "type": "Pre-comp",
+          "source": "Comp_Arrow",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  240,
+                  850,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_10_Lightning",
+          "type": "Pre-comp",
+          "source": "Comp_Lightning",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  720,
+                  850,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_11_Moon",
+          "type": "Pre-comp",
+          "source": "Comp_Moon",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1200,
+                  850,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Grid_12_Curve",
+          "type": "Pre-comp",
+          "source": "Comp_Curve",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1680,
+                  850,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  20,
+                  20
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

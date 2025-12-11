@@ -1,0 +1,281 @@
+{
+  "projectSettings": {},
+  "assets": [],
+  "compositions": [
+    {
+      "name": "Comp_01_Alignment",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Align",
+          "type": "Text",
+          "sourceText": "01. TEXT ALIGNMENT",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_Left",
+          "type": "Text",
+          "sourceText": "Left Aligned\nLine Two\nShort",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                320,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 50,
+                "justification": "Left"
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_Center",
+          "type": "Text",
+          "sourceText": "Center Aligned\nMiddle Line\nCentered",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 50,
+                "justification": "Center",
+                "fillColor": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Text_Right",
+          "type": "Text",
+          "sourceText": "Right Aligned\nEnd Line\nLonger Text Line",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                1600,
+                540,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 50,
+                "justification": "Right",
+                "fillColor": [
+                  0,
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_02_Fonts",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Title_Fonts",
+          "type": "Text",
+          "sourceText": "02. FONT FAMILIES",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 80,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Font_Serif",
+          "type": "Text",
+          "sourceText": "Serif Font (Times New Roman)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                400,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60,
+                "font": "TimesNewRomanPSMT"
+              }
+            }
+          }
+        },
+        {
+          "name": "Font_Sans",
+          "type": "Text",
+          "sourceText": "Sans-Serif Font (Arial)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                600,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60,
+                "font": "ArialMT"
+              }
+            }
+          }
+        },
+        {
+          "name": "Font_Mono",
+          "type": "Text",
+          "sourceText": "Monospace Font (Courier)",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                800,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 60,
+                "font": "Courier",
+                "fillColor": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comp_Main_02_Typography",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": 30,
+      "duration": 5.0,
+      "layers": [
+        {
+          "name": "Main_Title",
+          "type": "Text",
+          "sourceText": "PROJECT 2: TYPOGRAPHY",
+          "centerAnchorPoint": true,
+          "properties": {
+            "Transform.Position": {
+              "value": [
+                960,
+                100,
+                0
+              ]
+            },
+            "Source Text": {
+              "value": {
+                "fontSize": 90,
+                "font": "Impact"
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Align",
+          "type": "Pre-comp",
+          "source": "Comp_01_Alignment",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  480,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Ref_Fonts",
+          "type": "Pre-comp",
+          "source": "Comp_02_Fonts",
+          "properties": {
+            "Transform": {
+              "Position": {
+                "value": [
+                  1440,
+                  600,
+                  0
+                ]
+              },
+              "Scale": {
+                "value": [
+                  45,
+                  45
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+template:
+  name: "04_Layer_Attributes_Showcase"
+  version: "5.0"
+  author: "ArthaMetrics"
+  description: "Advanced showcase of Shy, Rasterize, Motion Blur, Adjustment Layers, and 3D Layers with educational comments."
+
+globals:
+  CompWidth: 1920
+  CompHeight: 1080
+  Duration: 5.0
+  TitleY: 150
+
+compositions:
+  # -----------------------------------------------------------------------
+  # HELPER COMP: VECTOR GRAPHIC
+  # A simple vector shape used to demonstrate Rasterization scaling.
+  # -----------------------------------------------------------------------
+  - name: "Comp_Helper_Vector"
+    width: 200
+    height: 200
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Vector_Shape"
+        type: "Shape"
+        properties:
+          Contents:
+            - type: "Ellipse"
+              properties: { Size: { value: [180, 180] } }
+            - type: "Fill"
+              properties: { Color: { value: [1, 0.5, 0] } } # Orange
+            - type: "Stroke"
+              properties: { Color: { value: [1, 1, 1] }, "Stroke Width": { value: 10 } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 1: SHY LAYERS
+  # Demonstrates hiding layers from the timeline view (shy switch).
+  # -----------------------------------------------------------------------
+  - name: "Comp_01_Shy_Switch"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Shy"
+        type: "Text"
+        sourceText: "01. SHY SWITCH (HIDE IN TIMELINE)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      - name: "Visible_Layer"
+        type: "Text"
+        sourceText: "I am Visible in Timeline"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 400, 0] }, "Source Text": { value: { fontSize: 60 } } }
+
+      - name: "Shy_Layer_Hidden"
+        type: "Text"
+        sourceText: "I am Shy\n(My Layer is Hidden in Timeline)"
+        attributes: { shy: true } # THIS HIDES THE LAYER ROW
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 700, 0] }, "Source Text": { value: { fontSize: 60, fillColor: [0.5, 0.5, 0.5] } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 2: RASTERIZE / COLLAPSE TRANSFORM
+  # Demonstrates the difference between rasterized and continuously rasterized vectors.
+  # -----------------------------------------------------------------------
+  - name: "Comp_02_Rasterize_Quality"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Raster"
+        type: "Text"
+        sourceText: "02. RASTERIZE (SUN ICON)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # SHARP (Collapse ON)
+      - name: "Label_Sharp"
+        type: "Text"
+        sourceText: "SHARP (Collapse ON)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [500, 300, 0] }, "Source Text": { value: { fontSize: 40, fillColor: [0,1,0] } } }
+      - name: "Vector_Sharp"
+        type: "Pre-comp"
+        source: "Comp_Helper_Vector"
+        attributes: { collapseTransformation: true } # KEY FEATURE
+        properties: 
+           Transform.Scale: { value: [400, 400] } # Scaled up 4x
+           Transform.Position: { value: [500, 600, 0] }
+
+      # BLURRY (Collapse OFF)
+      - name: "Label_Blurry"
+        type: "Text"
+        sourceText: "BLURRY (Collapse OFF)"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [1420, 300, 0] }, "Source Text": { value: { fontSize: 40, fillColor: [1,0,0] } } }
+      - name: "Vector_Blurry"
+        type: "Pre-comp"
+        source: "Comp_Helper_Vector"
+        attributes: { collapseTransformation: false } # Pixelated
+        properties: 
+           Transform.Scale: { value: [400, 400] } # Scaled up 4x
+           Transform.Position: { value: [1420, 600, 0] }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 3: MOTION BLUR
+  # Demonstrates motion blur on fast moving objects.
+  # -----------------------------------------------------------------------
+  - name: "Comp_03_Motion_Blur"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_MB"
+        type: "Text"
+        sourceText: "03. MOTION BLUR"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      - name: "Label_Blur"
+        type: "Text"
+        sourceText: "Orange: Blur ON | Blue: Blur OFF"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 950, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+      # Moving Layer WITH Blur
+      - name: "Fast_Moving_Blurred"
+        type: "Solid"
+        attributes: { motionBlur: true }
+        properties: 
+          sourceParameters: { color: [1, 0.5, 0] } # Orange
+          Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [0, 450, 0]}, {time: 1.0, value: [1920, 450, 0]}]
+          Transform.Scale: { value: [10, 10] }
+
+      # Moving Layer WITHOUT Blur
+      - name: "Fast_Moving_Sharp"
+        type: "Solid"
+        attributes: { motionBlur: false }
+        properties: 
+          sourceParameters: { color: [0, 0.5, 1] } # Blue
+          Transform.Position: 
+             animated: true
+             keyframes: [{time: 0, value: [0, 650, 0]}, {time: 1.0, value: [1920, 650, 0]}]
+          Transform.Scale: { value: [10, 10] }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 4: ADJUSTMENT LAYER
+  # Demonstrates effects cascading down to layers below.
+  # -----------------------------------------------------------------------
+  - name: "Comp_04_Adj_Layer"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_Adj"
+        type: "Text"
+        sourceText: "04. ADJUSTMENT LAYER"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      # BACK LAYERS (Created FIRST)
+      - name: "Background_Red"
+        type: "Solid"
+        properties: { sourceParameters: { color: [1, 0, 0] }, Transform: { Position: { value: [500, 600, 0] }, Scale: { value: [30, 30] } } }
+      - name: "Background_Green"
+        type: "Solid"
+        properties: { sourceParameters: { color: [0, 1, 0] }, Transform: { Position: { value: [1420, 600, 0] }, Scale: { value: [30, 30] } } }
+
+      # ADJUSTMENT LAYER (Created LAST = Top Layer = Affects Below)
+      - name: "FX_Adjustment"
+        type: "Solid"
+        attributes: { adjustmentLayer: true }
+        properties: { sourceParameters: { color: [1,1,1] } }
+        effects: 
+           - name: "Blur_Effect"
+             matchName: "ADBE Gaussian Blur 2"
+             properties: { "Blurriness": { value: 50 }, "Repeat Edge Pixels": { value: true } }
+
+      - name: "Label_Adj"
+        type: "Text"
+        sourceText: "Blur Effect is only on the Adjustment Layer\nBut it affects the Red/Green squares below."
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, 900, 0] }, "Source Text": { value: { fontSize: 40 } } }
+
+  # -----------------------------------------------------------------------
+  # COMPOSITION 5: 3D LAYER
+  # Demonstrates Z-space positioning and orientation.
+  # -----------------------------------------------------------------------
+  - name: "Comp_05_3D_Layer"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+      - name: "Title_3D"
+        type: "Text"
+        sourceText: "05. 3D LAYERS"
+        centerAnchorPoint: true
+        properties: { Transform.Position: { value: [960, "${TitleY}", 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+
+      - name: "Camera_Active"
+        type: "Camera"
+        properties: { Transform.Position: { value: [960, 540, -2000] } }
+
+      - name: "Layer_3D_Rotated"
+        type: "Text"
+        sourceText: "I AM 3D\n(ROTATING)"
+        attributes: { threeDLayer: true } # SWITCH
+        centerAnchorPoint: true
+        properties:
+           Transform.Orientation: { value: [0, 0, 0] }
+           Transform.Position: { value: [960, 540, 0] }
+           "Source Text": { value: { fontSize: 100, fillColor: [0,1,1], justification: "Center" } }
+           # Animation: Full 3D Rotation to show depth
+           # NOTE: Using MatchNames (Internal IDs) to guarantee property lookup
+           "Transform.ADBE Rotate Y": 
+              animated: true
+              keyframes: 
+                 - { time: 0, value: 0 }
+                 - { time: 5, value: 360 }
+           "Transform.ADBE Rotate X":
+              animated: true
+              keyframes:
+                 - { time: 0, value: 0 }
+                 - { time: 2.5, value: 45 }
+                 - { time: 5, value: 0 }
+
+  # -----------------------------------------------------------------------
+  # MAIN COMPOSITION
+  # -----------------------------------------------------------------------
+  - name: "Comp_Main_04_Advanced"
+    width: "${CompWidth}"
+    height: "${CompHeight}"
+    frameRate: 30
+    duration: "${Duration}"
+    layers:
+       - name: "Main_Title"
+         type: "Text"
+         sourceText: "PROJECT 4: LAYERS & ATTRIBUTES"
+         centerAnchorPoint: true
+         properties: { Transform.Position: { value: [960, 80, 0] }, "Source Text": { value: { fontSize: 80, font: "Impact" } } }
+       
+       # Row 1
+       - name: "Ref_Shy"
+         type: "Pre-comp"
+         source: "Comp_01_Shy_Switch"
+         properties: { Transform: { Position: { value: [320, 350, 0] }, Scale: { value: [30, 30] } } }
+       
+       - name: "Ref_Raster"
+         type: "Pre-comp"
+         source: "Comp_02_Rasterize_Quality"
+         properties: { Transform: { Position: { value: [960, 350, 0] }, Scale: { value: [30, 30] } } }
+
+       - name: "Ref_Motion"
+         type: "Pre-comp"
+         source: "Comp_03_Motion_Blur"
+         properties: { Transform: { Position: { value: [1600, 350, 0] }, Scale: { value: [30, 30] } } }
+       
+       # Row 2
+       - name: "Ref_Adj"
+         type: "Pre-comp"
+         source: "Comp_04_Adj_Layer"
+         properties: { Transform: { Position: { value: [480, 750, 0] }, Scale: { value: [35, 35] } } }
+
+       - name: "Ref_3D"
+         type: "Pre-comp"
+         source: "Comp_05_3D_Layer"
+         properties: { Transform: { Position: { value: [1440, 750, 0] }, Scale: { value: [35, 35] } } }
